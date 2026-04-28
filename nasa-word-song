@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="/opt/homebrew/bin:$PATH"
+export SSL_CERT_FILE="${SCRIPT_DIR}/.venv/lib/python3.12/site-packages/certifi/cacert.pem"
+
+exec "${SCRIPT_DIR}/.venv/bin/python" -m nasa_word_song "$@"
